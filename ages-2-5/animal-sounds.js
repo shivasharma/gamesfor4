@@ -46,19 +46,19 @@ function pick(animal, btn) {
   if (animal === answer) {
     points++;
     score.textContent = "Points: " + points + " 🏆";
-    message.textContent = "🎉 Yes! The " + animal.name + " says " + animal.sound;
+    message.textContent = "🎉 " + cheer() + " The " + animal.name + " says " + animal.sound;
     happySound();
     celebrate(btn);
-    say("Yes! The " + animal.name + " says " + animal.sound);
+    say(cheer() + " The " + animal.name + " says " + animal.sound);
     setTimeout(function () {
       newRound();
       askQuestion();
     }, 2500);
   } else {
-    message.textContent = "That's the " + animal.name + ". It says " + animal.sound + " Try again!";
+    message.textContent = "That's the " + animal.name + ". It says " + animal.sound + " " + tryAgain();
     oopsSound();
     shake(btn);
-    say("That's the " + animal.name + ". The " + animal.name + " says " + animal.sound + " Try again!");
+    say("That's the " + animal.name + ". The " + animal.name + " says " + animal.sound + " " + tryAgain());
   }
 }
 

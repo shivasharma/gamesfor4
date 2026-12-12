@@ -46,17 +46,17 @@ function pick(shape, btn) {
     points++;
     score.textContent = "Points: " + points + " 🏆";
     target.innerHTML = drawShape(shape, shape.color); // shadow fills with color
-    message.textContent = "🎉 Yes! It's a " + shape.name + "!";
+    message.textContent = "🎉 " + cheer() + " It's a " + shape.name + "!";
     happySound();
     celebrate(btn);
     popIn(target);
-    say("Yes! It's a " + shape.name);
+    say(cheer() + " It's a " + shape.name);
     setTimeout(newRound, 1500);
   } else {
-    message.textContent = "That's a " + shape.name + ". Try again!";
+    message.textContent = "That's a " + shape.name + ". " + tryAgain();
     oopsSound();
     shake(btn);
-    say("That's a " + shape.name + ". Try again!");
+    say("That's a " + shape.name + ". " + tryAgain());
   }
 }
 

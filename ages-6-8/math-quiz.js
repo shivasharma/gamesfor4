@@ -54,16 +54,16 @@ function pick(n, btn) {
     points++;
     score.textContent = "Points: " + points + " 🏆";
     question.textContent = question.textContent.replace("?", answer);
-    message.textContent = "🎉 Correct!";
+    message.textContent = "🎉 " + cheer();
     happySound();
     celebrate(btn);
-    say("Yes! " + spoken + " is " + answer);
+    say(cheer() + " " + spoken + " is " + answer);
     setTimeout(newRound, 1800);
   } else {
-    message.textContent = "Not " + n + ". Try again!";
+    message.textContent = "Not " + n + ". " + tryAgain();
     oopsSound();
     shake(btn);
-    say("Not quite. Try again!");
+    say(tryAgain());
   }
 }
 

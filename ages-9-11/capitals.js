@@ -81,10 +81,10 @@ function pick(c, btn) {
   if (c === answer) {
     correct++;
     btn.classList.add("right");
-    message.textContent = "🎉 Correct!";
+    message.textContent = "🎉 " + cheer();
     happySound();
     celebrate(btn);
-    say("Correct! " + answer.capital + "!");
+    say(cheer() + " " + answer.capital + "!");
   } else {
     btn.classList.add("wrong");
     document.getElementById("rightAnswer").classList.add("right");

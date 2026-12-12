@@ -42,16 +42,16 @@ function pick(color, btn) {
   if (color === answer) {
     stars++;
     score.textContent = "Stars: " + stars + " ⭐";
-    message.textContent = "🎉 Yes! That's " + color.name + "!";
+    message.textContent = "🎉 " + cheer() + " That's " + color.name + "!";
     happySound();
     celebrate(btn);
-    say("Yes! " + color.name);
+    say(cheer() + " " + color.name);
     setTimeout(newRound, 1200);
   } else {
-    message.textContent = "Oops! That's " + color.name + ". Try again!";
+    message.textContent = "Oops! That's " + color.name + ". " + tryAgain();
     oopsSound();
     shake(btn);
-    say("That's " + color.name + ". Try again!");
+    say("That's " + color.name + ". " + tryAgain());
   }
 }
 

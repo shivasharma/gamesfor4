@@ -65,16 +65,16 @@ function pick(letter, btn) {
     score.textContent = "Points: " + points + " 🏆";
     wordEl.textContent = current.word;
     popIn(wordEl);
-    message.textContent = "🎉 Yes! " + current.word + "!";
+    message.textContent = "🎉 " + cheer() + " " + current.word + "!";
     happySound();
     celebrate(btn);
-    say("Yes! " + current.word.split("").join(", ") + ". " + current.word.toLowerCase() + "!");
+    say(cheer() + " " + current.word.split("").join(", ") + ". " + current.word.toLowerCase() + "!");
     setTimeout(newRound, 2500);
   } else {
-    message.textContent = "Not " + letter + ". Try again!";
+    message.textContent = "Not " + letter + ". " + tryAgain();
     oopsSound();
     shake(btn);
-    say("Not " + letter + ". Try again!");
+    say("Not " + letter + ". " + tryAgain());
   }
 }
 

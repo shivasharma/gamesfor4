@@ -48,7 +48,7 @@ pads.forEach(function (pad, i) {
       setTimeout(oopsSound, 300);
       shake(pad);
       const score = pattern.length - 1;
-      message.textContent = "Oops! You remembered " + score + " in a row. Try again!";
+      message.textContent = "Nice effort! You remembered " + score + " in a row. Want another go?";
       say("Great try! You remembered " + score + " in a row!");
       start.textContent = "🔄 Play again";
       start.style.display = "inline-block";

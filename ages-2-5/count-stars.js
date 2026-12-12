@@ -57,10 +57,10 @@ function pick(n, btn) {
   if (n === answer) {
     points++;
     score.textContent = "Points: " + points + " 🏆";
-    message.textContent = "🎉 Yes! " + answer + " stars!";
+    message.textContent = "🎉 " + cheer() + " " + answer + " stars!";
     happySound();
     celebrate(btn);
-    say("Yes! " + answer + " stars!");
+    say(cheer() + " " + answer + " stars!");
     setTimeout(newRound, 1500);
   } else {
     message.textContent = "Not quite! Tap the stars to count them.";

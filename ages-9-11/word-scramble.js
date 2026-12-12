@@ -73,10 +73,10 @@ function check() {
     message.textContent = "🎉 You got it: " + current.word + "!";
     happySound();
     celebrate(built);
-    say("Yes! " + current.word.toLowerCase() + "!");
+    say(cheer() + " " + current.word.toLowerCase() + "!");
     setTimeout(newRound, 2000);
   } else {
-    message.textContent = "Not quite! Try again.";
+    message.textContent = tryAgain();
     oopsSound();
     shake(built);
     setTimeout(clearAll, 600);

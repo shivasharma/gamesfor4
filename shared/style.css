@@ -7,6 +7,7 @@
 [data-theme="cosmic"] { --theme: #7b5cff; --theme-dark: #5536d6; --theme-soft: #ece7ff; }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   --theme: #ff7a59; --theme-dark: #d9532f; --theme-soft: #ffece5;
@@ -365,6 +366,184 @@ footer { padding: 30px; color: #888; }
   z-index: -1;
   animation: rise linear infinite;
 }
+
+/* ===== Pip the owl: the friendly guide ===== */
+.guide {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 18px auto;
+  max-width: 640px;
+  text-align: left;
+}
+.guide-face {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  font-size: 3rem;
+  border-radius: 50%;
+  background: var(--theme-soft);
+  box-shadow: 0 5px 0 var(--theme);
+  cursor: pointer;
+  user-select: none;
+}
+.bubble-talk {
+  position: relative;
+  flex: 1;
+  margin: 6px 0 0;
+  padding: 14px 18px;
+  font-size: 1.2rem;
+  line-height: 1.45;
+  background: white;
+  border: 3px solid var(--theme-soft);
+  border-radius: 20px 20px 20px 6px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+.bubble-talk::before { /* the little tail pointing at Pip */
+  content: "";
+  position: absolute;
+  left: -13px;
+  top: 18px;
+  border: 10px solid transparent;
+  border-right-color: var(--theme-soft);
+  border-left: 0;
+}
+.hero-guide { margin: 16px 0 0; max-width: 560px; }
+.hero-guide #greeting { margin: 0 0 6px; font-weight: 600; }
+
+.name-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.name-form label { width: 100%; font-size: 1rem; color: #555; }
+.name-form input {
+  flex: 1;
+  min-width: 140px;
+  padding: 8px 14px;
+  font: inherit;
+  border: 3px solid var(--theme-soft);
+  border-radius: 14px;
+  outline: none;
+}
+.name-form input:focus { border-color: var(--theme); }
+.big-btn.small { margin: 0; padding: 8px 18px; font-size: 1.05rem; }
+.link-btn {
+  margin-top: 8px;
+  padding: 0;
+  font: inherit;
+  font-size: 0.9rem;
+  color: #888;
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.continue-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 10px 20px 10px 12px;
+  border-radius: 18px;
+  color: inherit;
+  text-decoration: none;
+  background: var(--theme-soft);
+  box-shadow: 0 4px 0 var(--theme);
+  transition: transform 0.15s;
+}
+.continue-card:hover { transform: translateY(-2px); }
+.continue-card small { color: #777; }
+.continue-emoji { font-size: 2rem; }
+
+/* ===== Play / Learn switch on each age group ===== */
+.mode-tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 6px;
+  margin-bottom: 8px;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 4px 0 var(--theme-soft);
+}
+.mode-tab {
+  padding: 10px 22px;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--theme-dark);
+  background: transparent;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.mode-tab:hover { background: var(--theme-soft); }
+.mode-tab.active { color: white; background: var(--theme); box-shadow: 0 3px 0 var(--theme-dark); }
+.tab-count {
+  margin-left: 4px;
+  padding: 1px 8px;
+  font-size: 0.8rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.35);
+}
+.mode-hint { margin: 6px 4px 18px; color: #666; }
+
+.lesson-card .card-play { background: white; color: var(--theme-dark); border: 3px solid var(--theme); box-shadow: 0 4px 0 var(--theme-soft); }
+.lesson-card.learned { border-color: var(--theme); }
+.card-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 12px;
+  background: var(--theme-soft);
+  color: var(--theme-dark);
+}
+.nav-learn { font-style: italic; }
+
+/* ===== The lesson player ===== */
+.lesson-group-title { text-align: left; color: var(--theme-dark); }
+.lesson-group-title small { font-weight: 400; color: #888; }
+.lesson-dots { display: flex; justify-content: center; gap: 8px; margin: 6px 0 10px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; background: var(--theme-soft); transition: background 0.3s, transform 0.3s; }
+.dot.done { background: var(--theme); }
+.dot.now { background: var(--theme); transform: scale(1.4); }
+.lesson-show {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  margin: 10px auto 0;
+  padding: 20px;
+  max-width: 640px;
+  font-size: clamp(2rem, 7vw, 4.5rem);
+  line-height: 1.2;
+  word-break: break-word;
+  background: white;
+  border-radius: 26px;
+  box-shadow: 0 8px 0 var(--theme-soft), 0 14px 24px rgba(0, 0, 0, 0.06);
+}
+.lesson-step-title { margin: 22px 0 0; font-size: 2rem; color: var(--theme-dark); }
+.check-choice {
+  min-width: 120px;
+  padding: 16px 24px;
+  font: inherit;
+  font-size: 2rem;
+  color: #2b2d42;
+  background: white;
+  border: 3px solid var(--theme-soft);
+  border-radius: 20px;
+  cursor: pointer;
+}
+.check-choice:disabled { opacity: 0.45; cursor: default; }
+.lesson-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; margin-top: 18px; }
+.big-btn.soft { color: var(--theme-dark); background: white; box-shadow: 0 5px 0 var(--theme-soft); }
+.play-now { display: inline-block; margin-top: 14px; text-decoration: none; }
+.learn-link { margin-left: 8px; }
+#check-choices { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
 
 /* ===== Small screens: sidebar slides in from the ☰ button ===== */
 @media (max-width: 850px) {
