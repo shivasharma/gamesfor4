@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Match</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <style>
+    #target {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin: 20px auto;
+      border: 6px solid #333;
+    }
+    .choices {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .choice {
+      width: 110px;
+      height: 110px;
+      border: none;
+      border-radius: 20px;
+      font-size: 1.2rem;
+      font-family: inherit;
+      color: white;
+      text-shadow: 1px 1px 2px #000;
+      cursor: pointer;
+    }
+    .choice:active { transform: scale(0.9); }
+    #score { font-size: 1.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎨 Color Match</h1>
+  </header>
+
+  <main>
+    <p id="score">Stars: 0 ⭐</p>
+    <h2>Tap the same color!</h2>
+    <div id="target"></div>
+    <div class="choices" id="choices"></div>
+    <p id="message"></p>
+    <a class="back" href="../index.html">⬅ Back to games</a>
+  </main>
+
+  <script src="../shared/sounds.js"></script>
+  <script src="../shared/effects.js"></script>
+  <script src="../shared/games.js"></script>
+  <script src="../shared/nav.js"></script>
+  <script src="color-match.js"></script>
+</body>
+</html>

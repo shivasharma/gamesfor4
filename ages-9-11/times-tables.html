@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Times Table Race</title>
+  <link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+  <header>
+    <h1>✖️ Times Table Race</h1>
+  </header>
+
+  <main>
+    <p class="stats"><span id="timer">⏱ 60</span> &nbsp;|&nbsp; <span id="score">Score: 0</span> &nbsp;|&nbsp; <span id="best">Best: 0</span></p>
+    <h2>Answer as many as you can in 60 seconds!</h2>
+    <button id="start" class="big-btn">▶ Start</button>
+
+    <div id="game" hidden>
+      <div id="question" class="question-box"></div>
+      <form id="form">
+        <input id="answer" class="text-input" type="number" inputmode="numeric" autocomplete="off">
+        <button class="big-btn">Go</button>
+      </form>
+    </div>
+
+    <p id="message"></p>
+    <a class="back" href="../index.html">⬅ Back to games</a>
+  </main>
+
+  <script src="../shared/sounds.js"></script>
+  <script src="../shared/effects.js"></script>
+  <script src="../shared/games.js"></script>
+  <script src="../shared/nav.js"></script>
+  <script src="times-tables.js"></script>
+</body>
+</html>

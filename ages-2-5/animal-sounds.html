@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animal Sounds</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <style>
+    .choices {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .choice {
+      font-size: 5rem;
+      width: 140px;
+      height: 140px;
+      border: none;
+      border-radius: 20px;
+      background: #b9fbc0;
+      cursor: pointer;
+    }
+    .choice:active { transform: scale(0.9); }
+    #score { font-size: 1.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🐶 Animal Sounds</h1>
+  </header>
+
+  <main>
+    <p id="score">Points: 0 🏆</p>
+    <h2 id="question">Tap the button to hear the sound!</h2>
+    <button id="listen" class="big-btn">🔊 Listen</button>
+    <div class="choices" id="choices"></div>
+    <p id="message"></p>
+    <a class="back" href="../index.html">⬅ Back to games</a>
+  </main>
+
+  <script src="../shared/sounds.js"></script>
+  <script src="../shared/effects.js"></script>
+  <script src="../shared/games.js"></script>
+  <script src="../shared/nav.js"></script>
+  <script src="animal-sounds.js"></script>
+</body>
+</html>

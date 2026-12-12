@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Count the Stars</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <style>
+    #sky {
+      background: #1d3557;
+      border-radius: 20px;
+      max-width: 500px;
+      min-height: 150px;
+      margin: 20px auto;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+    .star {
+      font-size: 3.5rem;
+      cursor: pointer;
+      opacity: 0.5;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .star.counted {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+    .choices {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+    .choice {
+      width: 90px;
+      height: 90px;
+      border: none;
+      border-radius: 50%;
+      background: #ffb703;
+      font-size: 2.5rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .choice:active { transform: scale(0.9); }
+    #score { font-size: 1.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⭐ Count the Stars</h1>
+  </header>
+
+  <main>
+    <p id="score">Points: 0 🏆</p>
+    <h2>How many stars? Tap them to count!</h2>
+    <div id="sky"></div>
+    <div class="choices" id="choices"></div>
+    <p id="message"></p>
+    <a class="back" href="../index.html">⬅ Back to games</a>
+  </main>
+
+  <script src="../shared/sounds.js"></script>
+  <script src="../shared/effects.js"></script>
+  <script src="../shared/games.js"></script>
+  <script src="../shared/nav.js"></script>
+  <script src="count-stars.js"></script>
+</body>
+</html>

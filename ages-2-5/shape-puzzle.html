@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shape Puzzle</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <style>
+    #target svg {
+      width: 160px;
+      height: 160px;
+      margin: 15px;
+    }
+    .choices {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .choice {
+      width: 120px;
+      height: 120px;
+      padding: 10px;
+      border: none;
+      border-radius: 20px;
+      background: #cdb4db;
+      cursor: pointer;
+    }
+    .choice svg { width: 100%; height: 100%; }
+    .choice:active { transform: scale(0.9); }
+    #score { font-size: 1.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🔺 Shape Puzzle</h1>
+  </header>
+
+  <main>
+    <p id="score">Points: 0 🏆</p>
+    <h2>Which shape fits the shadow?</h2>
+    <div id="target"></div>
+    <div class="choices" id="choices"></div>
+    <p id="message"></p>
+    <a class="back" href="../index.html">⬅ Back to games</a>
+  </main>
+
+  <script src="../shared/sounds.js"></script>
+  <script src="../shared/effects.js"></script>
+  <script src="../shared/games.js"></script>
+  <script src="../shared/nav.js"></script>
+  <script src="shape-puzzle.js"></script>
+</body>
+</html>

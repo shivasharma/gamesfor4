@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word Scramble</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <style>
+    #built {
+      font-size: 2.8rem;
+      letter-spacing: 12px;
+      min-height: 4rem;
+      margin: 15px;
+    }
+    #tiles {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    .choice {
+      width: 70px;
+      height: 70px;
+      border: none;
+      border-radius: 15px;
+      background: #ffadad;
+      font-size: 2.2rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .choice:disabled { opacity: 0.25; cursor: default; }
+    .choice:nth-child(5) { animation-delay: 0.4s; }
+    .choice:nth-child(6) { animation-delay: 0.5s; }
+    .choice:nth-child(7) { animation-delay: 0.6s; }
+    #hint { font-size: 1.3rem; color: #555; min-height: 1.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🔀 Word Scramble</h1>
+  </header>
+
+  <main>
+    <p id="score" class="stats">Points: 0 🏆</p>
+    <h2>Tap the letters in the right order!</h2>
+    <div id="built"></div>
+    <div id="tiles"></div>
+    <button id="undo" class="big-btn">⌫ Undo</button>
+    <button id="hintBtn" class="big-btn">💡 Hint</button>
+    <button id="skip" class="big-btn">⏭ Skip</button>
+    <p id="hint"></p>
+    <p id="message"></p>
+    <a class="back" href="../index.html">⬅ Back to games</a>
+  </main>
+
+  <script src="../shared/sounds.js"></script>
+  <script src="../shared/effects.js"></script>
+  <script src="../shared/games.js"></script>
+  <script src="../shared/nav.js"></script>
+  <script src="word-scramble.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Match</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <style>
+    #board {
+      display: grid;
+      grid-template-columns: repeat(4, 85px);
+      justify-content: center;
+      gap: 12px;
+      margin: 20px auto;
+    }
+    /* 3D flip cards: a front and a back face that turn over */
+    .mem {
+      width: 85px;
+      height: 85px;
+      padding: 0;
+      border: none;
+      background: none;
+      cursor: pointer;
+      perspective: 600px;
+      animation: popIn 0.4s backwards;
+    }
+    .flipper {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.5s;
+    }
+    .mem:hover .flipper { transform: rotateY(15deg); }
+    .mem.open .flipper { transform: rotateY(180deg); }
+    .face-down, .face-up {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.7rem;
+      border-radius: 15px;
+      backface-visibility: hidden;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2);
+    }
+    .face-down { background: linear-gradient(135deg, var(--theme), var(--theme-dark)); color: white; }
+    .face-up { background: white; transform: rotateY(180deg); }
+    .mem.matched .face-up { background: #b9fbc0; }
+    #moves { font-size: 1.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🧠 Memory Match</h1>
+  </header>
+
+  <main>
+    <p id="moves">Moves: 0</p>
+    <h2>Flip two cards. Find all the pairs!</h2>
+    <div id="board"></div>
+    <p id="message"></p>
+    <button id="again" class="big-btn">🔄 Play again</button><br>
+    <a class="back" href="../index.html">⬅ Back to games</a>
+  </main>
+
+  <script src="../shared/sounds.js"></script>
+  <script src="../shared/effects.js"></script>
+  <script src="../shared/games.js"></script>
+  <script src="../shared/nav.js"></script>
+  <script src="memory-match.js"></script>
+</body>
+</html>

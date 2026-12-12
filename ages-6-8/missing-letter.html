@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Missing Letter</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <style>
+    #picture {
+      display: inline-block;
+      font-size: 6rem;
+      margin-top: 10px;
+    }
+    #word {
+      font-size: 3.5rem;
+      letter-spacing: 10px;
+      margin: 10px;
+    }
+    .choices {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+    .choice {
+      width: 100px;
+      height: 100px;
+      border: none;
+      border-radius: 20px;
+      background: #06d6a0;
+      font-size: 3rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    #score { font-size: 1.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🔤 Missing Letter</h1>
+  </header>
+
+  <main>
+    <p id="score">Points: 0 🏆</p>
+    <h2>Which letter is missing?</h2>
+    <div id="picture"></div>
+    <div id="word"></div>
+    <button id="hear" class="big-btn">🔊 Hear the word</button>
+    <div class="choices" id="choices"></div>
+    <p id="message"></p>
+    <a class="back" href="../index.html">⬅ Back to games</a>
+  </main>
+
+  <script src="../shared/sounds.js"></script>
+  <script src="../shared/effects.js"></script>
+  <script src="../shared/games.js"></script>
+  <script src="../shared/nav.js"></script>
+  <script src="missing-letter.js"></script>
+</body>
+</html>

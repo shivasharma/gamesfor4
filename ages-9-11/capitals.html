@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capital Cities</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <style>
+    #choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(140px, 220px));
+      justify-content: center;
+      gap: 15px;
+    }
+    .choice {
+      padding: 18px 10px;
+      border: none;
+      border-radius: 15px;
+      background: #9bf6ff;
+      font-size: 1.4rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .choice.right { background: #06d6a0; }
+    .choice.wrong { background: #f4978e; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌍 Capital Cities</h1>
+  </header>
+
+  <main>
+    <p id="progress" class="stats"></p>
+    <div id="question" class="question-box"></div>
+    <div id="choices"></div>
+    <p id="message"></p>
+    <button id="again" class="big-btn" hidden>🔄 Play again</button><br>
+    <a class="back" href="../index.html">⬅ Back to games</a>
+  </main>
+
+  <script src="../shared/sounds.js"></script>
+  <script src="../shared/effects.js"></script>
+  <script src="../shared/games.js"></script>
+  <script src="../shared/nav.js"></script>
+  <script src="capitals.js"></script>
+</body>
+</html>

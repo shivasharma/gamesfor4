@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Copy the Pattern</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <style>
+    #pads {
+      display: grid;
+      grid-template-columns: repeat(2, 130px);
+      justify-content: center;
+      gap: 15px;
+      margin: 20px auto;
+    }
+    .pad {
+      width: 130px;
+      height: 130px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      opacity: 0.6;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2);
+      transition: opacity 0.1s, transform 0.1s;
+      animation: popIn 0.4s backwards;
+    }
+    .pad:nth-child(1) { background: #e63946; }
+    .pad:nth-child(2) { background: #1d70f5; animation-delay: 0.1s; }
+    .pad:nth-child(3) { background: #2a9d3f; animation-delay: 0.2s; }
+    .pad:nth-child(4) { background: #f4c430; animation-delay: 0.3s; }
+    .pad.lit {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+    #level { font-size: 1.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎵 Copy the Pattern</h1>
+  </header>
+
+  <main>
+    <p id="level">Level: 0</p>
+    <h2>Watch, listen, then tap the same colors!</h2>
+    <button id="start" class="big-btn">▶ Start</button>
+    <div id="pads">
+      <button class="pad"></button>
+      <button class="pad"></button>
+      <button class="pad"></button>
+      <button class="pad"></button>
+    </div>
+    <p id="message"></p>
+    <a class="back" href="../index.html">⬅ Back to games</a>
+  </main>
+
+  <script src="../shared/sounds.js"></script>
+  <script src="../shared/effects.js"></script>
+  <script src="../shared/games.js"></script>
+  <script src="../shared/nav.js"></script>
+  <script src="copy-pattern.js"></script>
+</body>
+</html>

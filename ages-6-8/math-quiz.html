@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math Quiz</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <style>
+    #question {
+      display: inline-block;
+      font-size: 4rem;
+      background: white;
+      padding: 20px 40px;
+      border-radius: 20px;
+      margin: 20px;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
+    }
+    .choices {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .choice {
+      width: 100px;
+      height: 100px;
+      border: none;
+      border-radius: 20px;
+      background: #ffd166;
+      font-size: 2.5rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    #score { font-size: 1.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>➕ Math Quiz</h1>
+  </header>
+
+  <main>
+    <p id="score">Points: 0 🏆</p>
+    <div id="question"></div>
+    <div class="choices" id="choices"></div>
+    <p id="message"></p>
+    <a class="back" href="../index.html">⬅ Back to games</a>
+  </main>
+
+  <script src="../shared/sounds.js"></script>
+  <script src="../shared/effects.js"></script>
+  <script src="../shared/games.js"></script>
+  <script src="../shared/nav.js"></script>
+  <script src="math-quiz.js"></script>
+</body>
+</html>
